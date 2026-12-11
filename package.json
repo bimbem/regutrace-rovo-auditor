@@ -1,0 +1,18 @@
+{
+  "name": "regutrace-rovo-auditor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ReguTrace Rovo — SOC 2, PCI-DSS v4.0 & EU DORA Financial Change-Control, Separation-of-Duties & SHA-256 Attestation Rovo Agent",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.0.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.0.0",
+    "@forge/resolver": "^2.0.0",
+    "react": "^18.2.0"
+  }
+}

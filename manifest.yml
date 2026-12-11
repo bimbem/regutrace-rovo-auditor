@@ -1,0 +1,107 @@
+modules:
+  jira:issuePanel:
+    - key: regutrace-panel
+      resource: main-ui-kit/entry-2
+      resolver:
+        function: panel-resolver
+      render: native
+      title: ReguTrace SOC2 / PCI / DORA
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: regutrace-auditor
+      name: ReguTrace Compliance Auditor
+      description: Regulated financial & critical-infrastructure change-control auditor for SOC 2 CC8.1, PCI-DSS v4.0 Req 6.5, and EU DORA Art. 9.4(e).
+      prompt: You are ReguTrace Compliance Auditor. For any Jira change ticket, use audit-change-compliance to score it against SOC 2, PCI-DSS and EU DORA, and verify-sod to check that the implementer did not approve their own change. Use scan-audit-queue for project-wide sweeps. Only use seal-attestation when the user explicitly asks to seal a ticket. Explain every gap in plain English.
+      conversationStarters:
+        - Audit our open Jira change queue for SOC 2 and PCI-DSS violations
+        - Verify Separation of Duties on our latest payment release ticket
+        - Check if our SEPA settlement upgrade is ready for a SHA-256 compliance seal
+      actions:
+        - audit-change-compliance
+        - verify-sod
+        - seal-attestation
+        - scan-audit-queue
+  action:
+    - key: audit-change-compliance
+      name: Audit Change Compliance
+      function: fn-audit-change
+      actionVerb: GET
+      description: Evaluates a Jira change ticket against SOC 2 CC8.1, PCI-DSS v4.0 Req 6.5, and EU DORA Art. 9.4(e) across 5 deterministic controls.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Exact Jira change ticket key to audit (for example, KAN-5 or FIN-101).
+    - key: verify-sod
+      name: Verify Separation of Duties
+      function: fn-verify-sod
+      actionVerb: GET
+      description: Performs forensic Separation-of-Duties analysis across Jira assignee, reporter, changelog transitions, and approval comments.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Jira issue key to inspect for self-approval vs independent peer sign-off.
+    - key: seal-attestation
+      name: Seal SHA-256 Compliance Attestation
+      function: fn-seal-packet
+      actionVerb: CREATE
+      description: Generates a tamper-evident SHA-256 hash-chained compliance attestation packet in Forge Storage and posts an audit certificate comment on Jira.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Jira change ticket key to seal into the hash-chained compliance ledger.
+        notes:
+          title: Attestation Notes
+          type: string
+          required: true
+          description: Optional CAB reference, examiner batch note, or compensating control summary.
+    - key: scan-audit-queue
+      name: Scan Project Audit Readiness Queue
+      function: fn-scan-queue
+      actionVerb: GET
+      description: Scans regulated change tickets in a Jira project to identify Separation-of-Duties violations, security blockers, and unsealed releases.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: Optional Jira project key to scan (leave blank to scan all accessible projects).
+        limit:
+          title: Max Tickets
+          type: integer
+          description: Maximum number of tickets to audit (1 to 20).
+  function:
+    - key: panel-resolver
+      handler: jira-issue-panel.handler
+    - key: fn-audit-change
+      handler: actions/rovoAgentActions.auditChangeComplianceAction
+    - key: fn-verify-sod
+      handler: actions/rovoAgentActions.verifySeparationOfDutiesAction
+    - key: fn-seal-packet
+      handler: actions/rovoAgentActions.sealComplianceAttestationAction
+    - key: fn-scan-queue
+      handler: actions/rovoAgentActions.scanAuditReadinessQueueAction
+resources:
+  - key: main-ui-kit
+    path: src/frontend/main-ui-kit
+    entry:
+      entry-2: jira-issue-panel.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:page:confluence
+    - read:confluence-content.summary
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/fd14255b-0ff8-42f3-a02f-784273c4a540
