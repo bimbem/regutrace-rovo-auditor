@@ -24,7 +24,7 @@ import ForgeReconciler, {
   Text,
   TextArea,
 } from '@forge/react';
-import { invoke, router } from '@forge/bridge';
+import { invoke, NavigationTarget, router } from '@forge/bridge';
 
 function verdictLozenge(verdict) {
   if (verdict === 'NON-COMPLIANT BLOCK') return 'removed';
@@ -367,9 +367,15 @@ Verify Separation of Duties, list any self-approval or security blockers, and if
                         key: 'i',
                         content: (
                           <Button
-                            appearance="link"
-                            spacing="none"
-                            onClick={() => router.open(`/browse/${r.issueKey}`)}
+                            appearance="default"
+                            spacing="compact"
+                            iconAfter="shortcut"
+                            onClick={() =>
+                              router.open({
+                                target: NavigationTarget.Issue,
+                                issueKey: r.issueKey,
+                              })
+                            }
                           >
                             {r.issueKey}
                           </Button>
