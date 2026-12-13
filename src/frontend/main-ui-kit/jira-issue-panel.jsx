@@ -24,7 +24,7 @@ import ForgeReconciler, {
   Text,
   TextArea,
 } from '@forge/react';
-import { invoke } from '@forge/bridge';
+import { invoke, router } from '@forge/bridge';
 
 function verdictLozenge(verdict) {
   if (verdict === 'NON-COMPLIANT BLOCK') return 'removed';
@@ -363,7 +363,18 @@ Verify Separation of Duties, list any self-approval or security blockers, and if
                   <DynamicTable
                     head={{ cells: [{ key: 'i', content: 'Ticket' }, { key: 's', content: 'Score' }, { key: 'v', content: 'Verdict' }, { key: 'd', content: 'SoD' }] }}
                     rows={queue.reports.map((r) => ({ key: r.issueKey, cells: [
-                      { key: 'i', content: <Strong>{r.issueKey}</Strong> },
+                      {
+                        key: 'i',
+                        content: (
+                          <Button
+                            appearance="link"
+                            spacing="none"
+                            onClick={() => router.open(`/browse/${r.issueKey}`)}
+                          >
+                            {r.issueKey}
+                          </Button>
+                        ),
+                      },
                       { key: 's', content: <Text>{`${r.complianceScore}/100`}</Text> },
                       { key: 'v', content: <Lozenge appearance={verdictLozenge(r.auditVerdict)}>{r.auditVerdict}</Lozenge> },
                       { key: 'd', content: <Text>{r.sod.sodStatus}</Text> },

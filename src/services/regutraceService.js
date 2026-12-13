@@ -232,7 +232,7 @@ export async function scanAuditReadinessQueueLive(projectKey = '', limit = 12) {
   const safeLimit = Math.min(20, Math.max(1, Number(limit) || 12));
   const jql = projectKey
     ? `project = "${projectKey}" ORDER BY updated DESC`
-    : `ORDER BY updated DESC`;
+    : `created >= -3650d ORDER BY updated DESC`;
 
   const fields = [
     'summary',

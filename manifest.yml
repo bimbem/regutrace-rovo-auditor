@@ -1,4 +1,11 @@
 modules:
+  jira:globalPage:
+    - key: regutrace-ledger
+      resource: main-ui-kit/entry
+      resolver:
+        function: global-resolver
+      render: native
+      title: ReguTrace Audit Ledger
   jira:issuePanel:
     - key: regutrace-panel
       resource: main-ui-kit/entry-2
@@ -76,6 +83,8 @@ modules:
           type: integer
           description: Maximum number of tickets to audit (1 to 20).
   function:
+    - key: global-resolver
+      handler: jira-global-page.handler
     - key: panel-resolver
       handler: jira-issue-panel.handler
     - key: fn-audit-change
@@ -90,6 +99,7 @@ resources:
   - key: main-ui-kit
     path: src/frontend/main-ui-kit
     entry:
+      entry: jira-global-page.jsx
       entry-2: jira-issue-panel.jsx
 permissions:
   scopes:

@@ -33,7 +33,7 @@ Financial institutions, payment processors, and EU-regulated digital banks opera
 ## 3. Judge Quick-Start (Under 60 Seconds)
 
 1. Install **ReguTrace Rovo** onto your Jira Cloud / Rovo test site via the Forge Sharing Installation Link on Devpost.
-2. Open any Jira issue and find the **ReguTrace** panel, then its **Audit Queue** tab.
+2. Open **Jira -> Apps -> ReguTrace Audit Ledger** (`jira:globalPage`).
 3. Click **"Seed Regulated FinTech Scenario"** — ReguTrace creates:
    - A **PCI-DSS Cardholder Tokenization** change ticket with a real **self-approval SoD violation comment** and an open linked **CVE-2026-8841 HSM vulnerability blocker** (`NON-COMPLIANT BLOCK`).
    - An **EU DORA SEPA Instant Settlement Circuit-Breaker** upgrade ticket with staging UAT and `<30s` feature-flag backout plan ready for peer approval & SHA-256 sealing.

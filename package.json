@@ -1,7 +1,6 @@
 {
   "name": "regutrace-rovo-auditor",
   "version": "1.0.0",
-  "type": "module",
   "description": "ReguTrace Rovo — SOC 2, PCI-DSS v4.0 & EU DORA Financial Change-Control, Separation-of-Duties & SHA-256 Attestation Rovo Agent",
   "license": "MIT",
   "scripts": {
